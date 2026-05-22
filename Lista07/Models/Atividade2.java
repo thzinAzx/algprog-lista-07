@@ -40,4 +40,20 @@ public class Atividade2 {
 
         return resposta;
     }
+
+    public String classify() {
+        long positiveResponses = responses.stream()
+            .filter(response -> response.equalsIgnoreCase("sim"))
+            .count();
+
+        if (positiveResponses == 5) {
+            return "Assassino";
+        } else if (positiveResponses >= 3) {
+            return "Cúmplice";
+        } else if (positiveResponses == 2) {
+            return "Suspeito";
+        } else {
+            return "Inocente";
+        }
+    }
 }
